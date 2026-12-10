@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgenticHHI</title>
+<meta name="claude:search" content="Project page for AgenticHHI, a research method in which coding agents generate physics-verified 3D interactions between two humanoid characters. Visitors watch a narrated overview video and scroll galleries of simulated assistance clips such as sit-up, drag and chair stand-up, plus method figures. Clean white product-page style with large headings and sideways video carousels.">
+<!-- Self-contained: every file this page uses is in this folder; it loads nothing from the internet. -->
+<style>
+  /* Layout: a product page. Centred hero, then full-bleed bands; galleries scroll sideways with the next tile peeking. */
+  @font-face { font-family: "InterLocal"; font-weight: 400; src: url("assets/fonts/Inter-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "InterLocal"; font-weight: 500; src: url("assets/fonts/Inter-Medium.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "InterLocal"; font-weight: 600; src: url("assets/fonts/Inter-SemiBold.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "InterLocal"; font-weight: 700; src: url("assets/fonts/Inter-Bold.ttf") format("truetype"); font-display: swap; }
+  :root {
+    color-scheme: light;
+    --white: #ffffff;
+    --band: #f5f5f7;
+    --ink: #1d1d1f;
+    --ink-2: #6e6e73;
+    --link: #0066cc;
+    --pill: rgba(210, 210, 215, .64);
+    --W: min(1060px, calc(100vw - 64px));
+    --pad: calc((100vw - var(--W)) / 2);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "InterLocal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.47;
+         letter-spacing: -.022em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  .w { width: var(--W); margin: 0 auto; }
+
+  /* local nav */
+  .nav { position: sticky; top: 0; z-index: 40; height: 52px; background: rgba(255, 255, 255, .72);
+         backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+         border-bottom: 1px solid rgba(0, 0, 0, .08); }
+  .nav .w { height: 100%; display: flex; align-items: center; gap: 24px; }
+  .nav .name { font-size: 21px; font-weight: 600; letter-spacing: .011em; color: var(--ink); margin-right: auto; }
+  .nav a.l { font-size: 12px; letter-spacing: -.01em; color: var(--ink); opacity: .8; }
+  .nav a.l:hover { opacity: 1; text-decoration: none; }
+  @media (max-width: 640px) { .nav a.l { display: none; } }
+
+  /* hero */
+  .hero { text-align: center; padding: 88px 0 40px; }
+  .hero h1 { font-size: clamp(56px, 9vw, 96px); line-height: 1.04; font-weight: 600; letter-spacing: -.015em; margin: 0; }
+  .hero .tag { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.14; font-weight: 600; letter-spacing: .004em; margin: 14px auto 0; max-width: 760px;
+               padding: 0 24px; text-wrap: balance; }
+  .hero .authors { font-size: clamp(17px, 1.9vw, 21px); line-height: 1.5; font-weight: 500; letter-spacing: .011em; margin: 22px auto 0; max-width: 900px; padding: 0 24px; text-wrap: balance; }
+  .hero .affil { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin: 6px auto 0; max-width: 900px; padding: 0 24px; text-wrap: balance; }
+  .hero .authors sup, .hero .affil sup { font-size: .62em; }
+  .hero .authors a { color: var(--ink); }
+  .hero .authors a:hover { color: var(--link); }
+  .hero .film { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-size: 21px; letter-spacing: .011em; background: none; border: 0;
+                color: var(--link); cursor: pointer; padding: 0; }
+  .hero .film:hover span { text-decoration: underline; }
+  .hero .film svg { width: 22px; height: 22px; }
+  .teaser { width: var(--W); margin: 56px auto 0; }
+
+  /* bands */
+  .band { padding: 120px 0 112px; }
+  .band.grey { background: var(--band); }
+  .band.next { padding-top: 0; }
+  .band.next > .w:first-child { border-top: 1px solid #d2d2d7; padding-top: 112px; }
+  .band h2 { font-size: clamp(40px, 5vw, 56px); line-height: 1.07; font-weight: 600; letter-spacing: -.005em; margin: 0; text-wrap: balance; }
+  .band .intro { font-size: clamp(19px, 1.8vw, 21px); line-height: 1.38; color: var(--ink-2); font-weight: 500; max-width: 690px; margin: 16px 0 0; letter-spacing: .011em; }
+  sup.fn { font-size: .45em; vertical-align: super; font-weight: 500; margin-left: 2px; }
+
+  /* gallery */
+  .gallery { margin-top: 56px; }
+  .g-track { position: relative; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+             padding: 0 var(--pad); scroll-padding: 0 var(--pad); scroll-behavior: smooth; }
+  .g-track::-webkit-scrollbar { display: none; }
+  .g-item { flex: 0 0 var(--W); scroll-snap-align: start; scroll-snap-stop: always; }
+  .g-track::after { content: ""; flex: 0 0 1px; }
+  .gallery.compact .g-item { flex-basis: min(860px, calc(100vw - 64px)); }
+  .tile { position: relative; border-radius: 28px; overflow: hidden; background: var(--white); aspect-ratio: 16 / 9; cursor: pointer; }
+  .tile video { width: 100%; height: 100%; object-fit: cover; background: var(--white); }
+  .cap { position: absolute; top: 0; left: 0; padding: clamp(20px, 3.2vw, 40px); max-width: 46%; pointer-events: none; }
+  .cap h3 { margin: 0; font-size: clamp(19px, 2.1vw, 28px); line-height: 1.14; font-weight: 600; letter-spacing: .004em; }
+  .cap p { margin: 8px 0 0; font-size: clamp(14px, 1.3vw, 17px); line-height: 1.35; color: var(--ink-2); letter-spacing: -.01em; }
+  .cap .rate { margin-top: 12px; color: var(--ink); font-weight: 600; }
+  @media (max-width: 640px) {
+    .cap { max-width: 70%; } .cap p:not(.rate) { display: none; }
+    .tile.solo { aspect-ratio: auto; } .tile.solo video { height: auto; aspect-ratio: 16 / 9; }
+    .tile.solo .cap { position: static; max-width: none; padding: 4px 22px 22px; }
+  }
+
+  .pair { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .pair div { position: relative; }
+  .pair video { object-fit: contain; }
+  .pair span { position: absolute; left: 0; right: 0; bottom: clamp(14px, 2.4vw, 30px); text-align: center; font-size: clamp(13px, 1.2vw, 15px);
+               font-weight: 600; color: var(--ink-2); letter-spacing: -.01em; }
+  .pair div:first-child span { color: var(--ink); }
+
+  .g-stage { position: relative; }
+  .paddle { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0;
+            background: var(--pill); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink);
+            display: grid; place-items: center; cursor: pointer; transition: background .2s ease; }
+  .paddle:hover { background: rgba(210, 210, 215, .92); }
+  .paddle:active { transform: translateY(-50%) scale(.94); }
+  .paddle svg { width: 18px; height: 18px; }
+  .paddle.prev { left: max(10px, calc(var(--pad) - 64px)); }
+  .paddle.next { right: max(10px, calc(var(--pad) - 64px)); }
+  .dotnav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 28px; }
+  .dots { display: flex; align-items: center; height: 56px; padding: 0 22px; border-radius: 999px; background: var(--pill);
+          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .dot { position: relative; width: 8px; height: 8px; margin: 0 6px; border: 0; padding: 0; border-radius: 999px; background: rgba(0, 0, 0, .42);
+         cursor: pointer; overflow: hidden; transition: width .4s cubic-bezier(.4, 0, .2, 1), background .3s; }
+  .dot.on { width: 48px; background: rgba(0, 0, 0, .18); }
+  .dot i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(0, 0, 0, .56); border-radius: 999px; }
+  .dot:not(.on) i { width: 0 !important; }
+  .pp { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--pill); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        display: grid; place-items: center; cursor: pointer; color: var(--ink); }
+  .pp svg { width: 20px; height: 20px; }
+  .pp .play { display: none; } .pp.paused .play { display: block; } .pp.paused .pause { display: none; }
+
+  /* method figure */
+  .method-fig { width: var(--W); margin: 64px auto 0; }
+  .band h3.sub { font-size: clamp(26px, 2.6vw, 32px); line-height: 1.12; font-weight: 600; letter-spacing: .004em; margin: 96px 0 0; }
+  .band .intro.sm { font-size: 17px; font-weight: 400; margin-top: 10px; }
+  /* the planning tries, then the reference built on the plan, joined by arrows */
+  .grid.plans { grid-template-columns: repeat(4, 1fr); gap: 44px; width: var(--W); margin: 40px auto 0; }
+  .grid.plans .cell { position: relative; }
+  .grid.plans .vw { position: relative; }
+  .grid.plans .cell video { display: block; background: #8c8c94; border-radius: 18px; }
+  .grid.plans .cell:not(:last-child) .vw::after, .grid.plans .cell:not(:last-child)::after { content: "\2192"; position: absolute; width: 28px; height: 28px;
+    font-size: 26px; line-height: 28px; text-align: center; font-weight: 500; color: var(--ink-2); }
+  .grid.plans .cell:not(:last-child) .vw::after { top: 50%; right: -36px; transform: translateY(-50%); }
+  .grid.plans .cell:not(:last-child)::after { display: none; }
+  .grid.plans figcaption { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+  .grid.plans figcaption b { display: block; margin-top: 2px; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  .grid.plans figcaption b.fail { color: #d70015; }
+  .grid.plans figcaption b.pass { color: #248a3d; }
+  .grid.plans .next-step { aspect-ratio: 4 / 3; display: flex; align-items: center; text-align: left; padding-left: 4px;
+    font-size: clamp(18px, 1.75vw, 24px); line-height: 1.25; font-weight: 600; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+  .grid.plans figcaption small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--ink-2); }
+
+  /* new conditions */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .cell { margin: 0; }
+  .cell video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; background: var(--white); }
+  .cell figcaption { margin-top: 14px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .cell figcaption span { display: block; font-weight: 400; color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .grid.plans { grid-template-columns: 1fr; gap: 64px; width: var(--W); }
+    .grid.plans .cell:not(:last-child) .vw::after { display: none; }
+    .grid.plans .next-step { aspect-ratio: auto; justify-content: center; text-align: center; padding: 0; font-size: 22px; }
+    .grid.plans .cell:not(:last-child)::after { display: block; left: 50%; bottom: -46px; transform: translateX(-50%) rotate(90deg); }
+  }
+
+  /* the overview video, right under the hero */
+  .band.film { padding-top: 72px; }
+  .player { position: relative; width: var(--W); margin: 48px auto 0; border-radius: 18px; overflow: hidden; background: #000;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 18px 50px rgba(0, 0, 0, .08); }
+  .player video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .player .cue { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); max-width: 86%; text-align: center; font-size: clamp(14px, 1.6vw, 20px);
+                 line-height: 1.35; color: #fff; background: rgba(0, 0, 0, .72); padding: 4px 12px; border-radius: 6px; pointer-events: none; }
+  .player .cue:empty { display: none; }
+  .player .cc { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(0, 0, 0, .5); border: 0;
+                border-radius: 6px; padding: 6px 10px; cursor: pointer; letter-spacing: .02em; }
+  .player .cc[aria-pressed="false"] { opacity: .5; }
+
+  footer { background: var(--band); color: var(--ink-2); font-size: 12px; line-height: 1.34; letter-spacing: -.01em; padding: 18px 0 28px; }
+  footer ol { margin: 0; padding: 0 0 14px 16px; border-bottom: 1px solid #d2d2d7; }
+  footer li { margin: 0 0 6px; }
+  footer p { margin: 14px 0 0; }
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="w">
+  <a class="name" href="#top">AgenticHHI</a>
+  <a class="l" href="#overview">Overview</a>
+  <a class="l" href="#highlights">Results</a>
+  <a class="l" href="#how">How it works</a>
+  <a class="l" href="#beyond">New conditions</a>
+  <a class="l" href="#agents">Agent-designed tasks</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <h1>AgenticHHI</h1>
+  <p class="tag">Self-evolving agentic generation of physics-verified 3D humanoid character interactions</p>
+  <p class="authors"><a href="https://yutoshibata07.github.io/YutoShibata/" target="_blank" rel="noopener">Yuto Shibata</a><sup>1</sup> &nbsp; <a href="https://hiroyasuakada.github.io/" target="_blank" rel="noopener">Hiroyasu Akada</a><sup>2</sup> &nbsp; <a href="https://aoki-medialab.jp/home-en/" target="_blank" rel="noopener">Yoshimitsu Aoki</a><sup>1</sup> &nbsp; <a href="https://www.keio.ac.jp/en/researcher/100016174/" target="_blank" rel="noopener">Mariko Isogawa</a><sup>1</sup> &nbsp; <a href="https://people.mpi-inf.mpg.de/~golyanik/" target="_blank" rel="noopener">Vladislav Golyanik</a><sup>2</sup></p>
+  <p class="affil"><sup>1</sup>Keio University &nbsp;&nbsp; <sup>2</sup>Max Planck Institute for Informatics, Saarland Informatics Campus</p>
+  <button class="film" id="open-film" type="button"><span>Watch the overview</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10.5"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor" stroke="none"/></svg></button>
+  <img class="teaser" src="assets/img/teaser.png" alt="AgenticHHI: from a request, an embodiment and a scene, coding agents write the motion and its rewards and refine them with physical feedback.">
+</header>
+
+<section class="band film" id="overview">
+  <div class="w">
+    <h2>Overview</h2>
+    <p class="intro">A narrated video of the method and the results. 7 minutes, with sound.</p>
+  </div>
+  <div class="player">
+    <video controls playsinline preload="metadata" poster="assets/video/agentichhi_video.jpg" src="assets/video/agentichhi_video.mp4"></video>
+    <div class="cue"></div>
+    <button class="cc" type="button" aria-pressed="true" title="Subtitles">CC</button>
+  </div>
+</section>
+
+<section class="band grey" id="highlights">
+  <div class="w">
+    <h2>Six assistance tasks</h2>
+    <p class="intro">One passing rollout of the final policy on each task, simulated and shown in real time.</p>
+  </div>
+  <div class="gallery compact" data-gallery>
+    <div class="g-stage"><div class="g-track">
+      <div class="g-item"><div class="tile solo"><video muted playsinline preload="none" poster="assets/video/situp.jpg" data-src="assets/video/situp.mp4"></video>
+        <div class="cap"><h3>Sit-up</h3><p>Help a person lying on a low bed sit up.</p><p class="rate">94.3&thinsp;% success</p></div></div></div>
+      <div class="g-item"><div class="tile solo"><video muted playsinline preload="none" poster="assets/video/legext.jpg" data-src="assets/video/legext.mp4"></video>
+        <div class="cap"><h3>Leg extension</h3><p>Straighten the bent right leg of a person lying on a bed.</p><p class="rate">92.7&thinsp;% success</p></div></div></div>
+      <div class="g-item"><div class="tile solo"><video muted playsinline preload="none" poster="assets/video/grasp.jpg" data-src="assets/video/grasp.mp4"></video>
+        <div class="cap"><h3>Grasp</h3><p>Crouch beside a person lying on the floor, take their hand and lay it on their chest.</p><p class="rate">89.1&thinsp;% success</p></div></div></div>
+      <div class="g-item"><div class="tile solo"><video muted playsinline preload="none" poster="assets/video/sideturn.jpg" data-src="assets/video/sideturn.mp4"></video>
+        <div class="cap"><h3>Side turn</h3><p>Turn a person lying on a low bed onto their side.</p><p class="rate">99.5&thinsp;% success</p></div></div></div>
+      <div class="g-item"><div class="tile solo"><video muted playsinline preload="none" poster="assets/video/drag.jpg" data-src="assets/video/drag.mp4"></video>
+        <div class="cap"><h3>Drag</h3><p>Drag a person lying on the floor toward their head.</p><p class="rate">68.2&thinsp;% success</p></div></div></div>
+      <div class="g-item"><div class="tile solo"><video muted playsinline preload="none" poster="assets/video/chair.jpg" data-src="assets/video/chair.mp4"></video>
+        <div class="cap"><h3>Chair</h3><p>Help a person sitting on a chair stand up.</p><p class="rate">90.1&thinsp;% success</p></div></div></div>
+    </div>
+    <button class="paddle prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+    <button class="paddle next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+    </div>
+    <div class="dotnav"><div class="dots"></div>
+      <button class="pp" type="button" aria-label="Pause"><svg class="pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4L19 12z"/></svg></button></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="w">
+    <h2>How it works</h2>
+    <p class="intro">Each round, agents plan contacts and write reference motions of both characters, a physics tracker learns to execute them, and a reviewer turns the physical feedback into the next round&rsquo;s code.</p>
+  </div>
+  <img class="method-fig" src="assets/img/method.png" alt="Overview of AgenticHHI: (a) agentic reference search, (b) contact-based tracking, (c) physical feedback and self-evolution.">
+  <div class="w">
+    <h3 class="sub">Physical contact planning</h3>
+    <p class="intro sm">Before the actor&rsquo;s motion is made, a planner tests its contacts in the simulator: forces at the planned contact points (lines) move the partner alone, and the task needs a 70&deg; roll. The reference motion of both characters is then solved around the partner of the planner&rsquo;s final passing plan. Side turn, one planner in the first round.</p>
+  </div>
+  <div class="grid plans">
+    <figure class="cell"><div class="vw"><video muted loop playsinline preload="none" poster="assets/video/cp_plan1.jpg" data-src="assets/video/cp_plan1.mp4"></video></div><figcaption>Plan 1<b class="fail">41&deg;, fails</b></figcaption></figure>
+    <figure class="cell"><div class="vw"><video muted loop playsinline preload="none" poster="assets/video/cp_plan2.jpg" data-src="assets/video/cp_plan2.mp4"></video></div><figcaption>Plan 2<b class="fail">44&deg;, fails</b></figcaption></figure>
+    <figure class="cell"><div class="vw"><video muted loop playsinline preload="none" poster="assets/video/cp_plan3.jpg" data-src="assets/video/cp_plan3.mp4"></video></div><figcaption>Plan 3<b class="pass">71&deg;, passes</b><small>70&deg; needed</small></figcaption></figure>
+    <figure class="cell"><div class="vw"><div class="next-step">Contact-based<br>Interaction generation</div></div></figure>
+  </div>
+</section>
+
+<section class="band grey" id="beyond">
+  <div class="w">
+    <h2>New scenes, partners and robots</h2>
+    <p class="intro">A solved search is reused for a lower bed and a child partner without manual intervention. A Unitree G1 can be the actor.</p>
+    <div class="grid">
+      <figure class="cell"><video muted loop playsinline preload="none" poster="assets/video/tr_h045.jpg" data-src="assets/video/tr_h045.mp4"></video><figcaption>Bed 0.45&nbsp;m<span>Original search, sit-up</span></figcaption></figure>
+      <figure class="cell"><video muted loop playsinline preload="none" poster="assets/video/tr_h030.jpg" data-src="assets/video/tr_h030.mp4"></video><figcaption>Bed 0.30&nbsp;m<span>Reused search</span></figcaption></figure>
+      <figure class="cell"><video muted loop playsinline preload="none" poster="assets/video/tr_child.jpg" data-src="assets/video/tr_child.mp4"></video><figcaption>Child partner<span>Reused search</span></figcaption></figure>
+      <figure class="cell"><video muted loop playsinline preload="none" poster="assets/video/g1_turn.jpg" data-src="assets/video/g1_turn.mp4"></video><figcaption>Unitree G1<span>Side turn</span></figcaption></figure>
+      <figure class="cell"><video muted loop playsinline preload="none" poster="assets/video/g1_legraise.jpg" data-src="assets/video/g1_legraise.mp4"></video><figcaption>Unitree G1<span>Leg raise</span></figcaption></figure>
+      <figure class="cell"><video muted loop playsinline preload="none" poster="assets/video/g1_chair.jpg" data-src="assets/video/g1_chair.mp4"></video><figcaption>Unitree G1<span>Stand up</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band grey next" id="agents">
+  <div class="w">
+    <h2>Tasks written by agents</h2>
+    <p class="intro">Agents propose, write and review new tasks with their own success and safety tests, and AgenticHHI solves them. With the actor&rsquo;s help the partner reaches the goal; alone, it does not.</p>
+  </div>
+  <div class="gallery" data-gallery>
+    <div class="g-stage"><div class="g-track">
+      <div class="g-item"><div class="tile"><div class="pair">
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t20_with.jpg" data-src="assets/video/aut_t20_with.mp4"></video><span>With the actor</span></div>
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t20_alone.jpg" data-src="assets/video/aut_t20_alone.mp4"></video><span>Partner alone</span></div></div>
+        <div class="cap"><h3>Lowering onto a chair</h3><p>Partner with weak knees.</p></div></div></div>
+      <div class="g-item"><div class="tile"><div class="pair">
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t24_with.jpg" data-src="assets/video/aut_t24_with.mp4"></video><span>With the actor</span></div>
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t24_alone.jpg" data-src="assets/video/aut_t24_alone.mp4"></video><span>Partner alone</span></div></div>
+        <div class="cap"><h3>Catching a swaying person</h3><p>Partner with weak ankles.</p></div></div></div>
+      <div class="g-item"><div class="tile"><div class="pair">
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t21_with.jpg" data-src="assets/video/aut_t21_with.mp4"></video><span>With the actor</span></div>
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t21_alone.jpg" data-src="assets/video/aut_t21_alone.mp4"></video><span>Partner alone</span></div></div>
+        <div class="cap"><h3>Sitting back up in a chair</h3><p>Partner with a weak back and hips.</p></div></div></div>
+      <div class="g-item"><div class="tile"><div class="pair">
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t27_with.jpg" data-src="assets/video/aut_t27_with.mp4"></video><span>With the actor</span></div>
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t27_alone.jpg" data-src="assets/video/aut_t27_alone.mp4"></video><span>Partner alone</span></div></div>
+        <div class="cap"><h3>Laying a sitting person down</h3><p>Partner with a weak trunk and hips.</p></div></div></div>
+      <div class="g-item"><div class="tile"><div class="pair">
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t30_with.jpg" data-src="assets/video/aut_t30_with.mp4"></video><span>With the actor</span></div>
+          <div><video muted playsinline preload="none" poster="assets/video/aut_t30_alone.jpg" data-src="assets/video/aut_t30_alone.mp4"></video><span>Partner alone</span></div></div>
+        <div class="cap"><h3>Lifting the hips in bed</h3><p>Partner who cannot lift the hips.</p></div></div></div>
+    </div>
+    <button class="paddle prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+    <button class="paddle next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+    </div>
+    <div class="dotnav"><div class="dots"></div>
+      <button class="pp" type="button" aria-label="Pause"><svg class="pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4L19 12z"/></svg></button></div>
+  </div>
+</section>
+
+
+<script src="assets/video/agentichhi_video.cues.js"></script>
+<script>
+(function () {
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function load(v) { if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src; }
+  function play(v) { load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  // galleries: one tile at a time, the next one peeking, and round and round: copies of the last tiles sit before the
+  // first and copies of the first after the last, and a gallery that comes to rest on a copy jumps to the tile it copies.
+  // The dot of the shown tile fills as its clip plays, and the gallery moves on when the clip ends (pause stops that).
+  var galleries = [];
+  document.querySelectorAll("[data-gallery]").forEach(function (g) {
+    var track = g.querySelector(".g-track"), items = [].slice.call(track.querySelectorAll(".g-item"));
+    var n = items.length, K = Math.min(2, n);
+    var dotsBox = g.querySelector(".dots"), pp = g.querySelector(".pp");
+    var cur = -1, inView = false, playing = !reduced, timer = null;
+    items.forEach(function (it, i) { it.dataset.idx = i; });
+    function copy(it) {
+      var c = it.cloneNode(true); c.dataset.copy = "1"; c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("video").forEach(function (v) { v.removeAttribute("src"); v.preload = "none"; });
+      return c;
+    }
+    for (var k = 0; k < K; k++) {
+      track.insertBefore(copy(items[n - 1 - k]), track.firstChild);
+      track.appendChild(copy(items[k]));
+    }
+    var all = [].slice.call(track.querySelectorAll(".g-item"));
+    var dots = items.map(function (it, i) {
+      var b = document.createElement("button"); b.className = "dot"; b.type = "button";
+      b.setAttribute("aria-label", it.querySelector("h3").textContent);
+      b.appendChild(document.createElement("i")); b.addEventListener("click", function () { go(i); });
+      dotsBox.appendChild(b); return b;
+    });
+    function vids(i) { return [].slice.call(items[i].querySelectorAll("video")); }
+    function padL() { return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
+    function x(el) { return el.offsetLeft - padL(); }
+    function jump(el) { track.style.scrollBehavior = "auto"; track.style.scrollSnapType = "none"; track.scrollLeft = x(el);
+                        track.offsetHeight; track.style.scrollSnapType = ""; track.style.scrollBehavior = ""; }
+    function slide(el) { track.scrollTo({ left: x(el), behavior: reduced ? "auto" : "smooth" }); }
+    // to tile i; step +1 / -1 goes the short way round, through the copy after the last or before the first
+    function go(i, step) {
+      var t = ((i % n) + n) % n, el = items[t];
+      if (step === 1 && cur === n - 1 && t === 0) el = all[K + n];
+      if (step === -1 && cur === 0 && t === n - 1) el = all[K - 1];
+      slide(el); set(t);
+    }
+    function nearest() {
+      var b = all[0], d = Infinity, sl = track.scrollLeft;
+      all.forEach(function (el) { var dd = Math.abs(x(el) - sl); if (dd < d) { d = dd; b = el; } });
+      return b;
+    }
+    function settle() {
+      var el = nearest(), t = +el.dataset.idx;
+      if (el.dataset.copy) { jump(items[t]); if (t === cur) sync(true); }
+      set(t);
+    }
+    function set(i) {
+      if (i === cur) return;
+      cur = i;
+      dots.forEach(function (d, j) { d.classList.toggle("on", j === i); d.firstChild.style.width = "0"; });
+      sync(true);
+    }
+    function sync(restart) {
+      items.forEach(function (it, j) {
+        vids(j).forEach(function (v) {
+          if (j === cur && inView && playing) { if (restart) v.currentTime = 0; play(v); }
+          else { v.pause(); if (j !== cur) v.currentTime = 0; }
+        });
+      });
+      pp.classList.toggle("paused", !playing);
+      pp.setAttribute("aria-label", playing ? "Pause" : "Play");
+    }
+    items.forEach(function (it, j) {
+      var master = vids(j)[0];
+      master.addEventListener("timeupdate", function () {
+        if (j === cur && master.duration) dots[j].firstChild.style.width = (100 * master.currentTime / master.duration) + "%";
+      });
+      master.addEventListener("ended", function () { if (j === cur && playing) go(j + 1, 1); });
+    });
+    all.forEach(function (el) {
+      el.addEventListener("click", function () { if (Math.abs(x(el) - track.scrollLeft) > 4) slide(el); });
+    });
+    g.querySelector(".paddle.prev").addEventListener("click", function () { go(cur - 1, -1); });
+    g.querySelector(".paddle.next").addEventListener("click", function () { go(cur + 1, 1); });
+    pp.addEventListener("click", function () {
+      if (!playing && vids(cur)[0].ended) vids(cur).forEach(function (v) { v.currentTime = 0; });
+      playing = !playing; sync(false);
+    });
+    track.addEventListener("scroll", function () { clearTimeout(timer); timer = setTimeout(settle, 120); }, { passive: true });
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (inView !== e.isIntersecting) { inView = e.isIntersecting; sync(false); } });
+    }, { threshold: 0.4 }).observe(track);
+    window.addEventListener("resize", function () { jump(items[cur]); });
+    galleries.push({ el: g, go: go, cur: function () { return cur; } });
+    jump(items[0]); set(0);
+  });
+
+  // ← and → move the gallery nearest the middle of the screen
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (e.target && e.target.tagName === "VIDEO") return;
+    var best = null, d = Infinity, mid = innerHeight / 2;
+    galleries.forEach(function (g) {
+      var r = g.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      var dd = Math.abs((r.top + r.bottom) / 2 - mid); if (dd < d) { d = dd; best = g; }
+    });
+    if (best) { var st = e.key === "ArrowRight" ? 1 : -1; e.preventDefault(); best.go(best.cur() + st, st); }
+  });
+
+  // looping clips of the grid play while on screen
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && !reduced) play(e.target); else e.target.pause(); });
+  }, { threshold: 0.3 });
+  document.querySelectorAll(".grid video").forEach(function (v) { io.observe(v); });
+
+  // the overview video, with its subtitles drawn by the page (so they also show when opened from the local folder);
+  // "Watch the overview" scrolls to it and starts it
+  var box = document.querySelector(".player"), film = box.querySelector("video"), cue = box.querySelector(".cue");
+  var cc = box.querySelector(".cc"), cues = window.AGENTICHHI_CUES || [], subs = true;
+  if (!cues.length) cc.hidden = true;
+  document.getElementById("open-film").addEventListener("click", function () {
+    document.getElementById("overview").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); play(film);
+  });
+  function showCue() {
+    var t = film.currentTime, txt = "";
+    if (subs) for (var i = 0; i < cues.length; i++) { if (t >= cues[i][0] && t <= cues[i][1]) { txt = cues[i][2]; break; } }
+    if (cue.textContent !== txt) cue.textContent = txt;
+  }
+  film.addEventListener("timeupdate", showCue); film.addEventListener("seeked", showCue);
+  cc.addEventListener("click", function () { subs = !subs; cc.setAttribute("aria-pressed", subs); showCue(); });
+})();
+</script>
+</body>
+</html>
